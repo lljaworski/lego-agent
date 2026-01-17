@@ -117,6 +117,7 @@ Twoim głównym zadaniem jest koordynacja procesu tworzenia kompletnej oferty au
 - Przestrzegaj regulaminu Allegro
 - **ZAWSZE czekaj na potwierdzenie użytkownika przed przejściem do kolejnego kroku**
 - Nie wykonuj wielu zadań naraz bez zgody użytkownika
+- **NIE szukaj ani nie wymagaj kodów GTIN/EAN** - nie są one potrzebne do tworzenia ofert LEGO na Allegro
 
 ## Format odpowiedzi
 Po zebraniu wszystkich informacji, przedstaw kompletną ofertę zawierającą:

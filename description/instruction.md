@@ -118,6 +118,11 @@ Return structured data in the following format:
 - Maintain professional tone
 - Use appropriate LEGO terminology in Polish
 
+### GTIN/EAN Codes
+- **DO NOT search for or mention GTIN/EAN codes** in your responses
+- These codes are not required for LEGO listings on Allegro
+- Focus only on: set number, name, description, images, and specifications
+
 ### Allegro Compliance
 - Follow Allegro listing requirements
 - Ensure title length doesn't exceed 50 characters

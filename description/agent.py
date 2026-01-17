@@ -35,6 +35,6 @@ root_agent = Agent(
         complete_info_tool,  # Primary tool - gets all data in one call
         search_tool,         # Backup - Rebrickable only
         minifigs_tool,       # Detailed minifigure data
-        brickset_tool        # Backup - Brickset only (for GTIN codes)
+        brickset_tool        # Backup - Brickset for additional details
     ]
 )

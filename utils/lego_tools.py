@@ -5,7 +5,7 @@ These tools provide structured data about LEGO sets including:
 - Set details (name, theme, year, piece count)
 - Minifigures
 - Images
-- GTIN/EAN codes (via Brickset)
+- Price and availability information
 """
 
 import os
@@ -255,13 +255,13 @@ def get_set_alternate_images(set_number: str) -> Dict[str, Any]:
 
 def get_brickset_set_info(set_number: str) -> Dict[str, Any]:
     """
-    Get LEGO set information from Brickset API including GTIN/EAN codes.
+    Get LEGO set information from Brickset API.
 
     Brickset provides additional data not available in Rebrickable, particularly:
-    - EAN/UPC barcodes (GTIN codes) - required for many Allegro categories
     - Retail pricing information
     - Age range recommendations
     - Detailed availability status
+    - Theme and subtheme information
 
     Args:
         set_number: LEGO set number without variant (e.g., "75192", not "75192-1")
@@ -276,7 +276,6 @@ def get_brickset_set_info(set_number: str) -> Dict[str, Any]:
         - subtheme (str): Subtheme name
         - pieces (int): Number of pieces
         - minifigs (int): Number of minifigures
-        - ean_codes (list): List of EAN/UPC codes (GTIN)
         - age_range (dict): Min and max age
         - retail_price (dict): Price information by region
         - image (str): Image URL
@@ -284,8 +283,8 @@ def get_brickset_set_info(set_number: str) -> Dict[str, Any]:
 
     Example:
         >>> result = get_brickset_set_info("75192")
-        >>> print(result['ean_codes'])
-        ['5702015869386']
+        >>> print(result['name'])
+        'Millennium Falcon'
     """
     api_key = os.getenv("BRICKSET_API_KEY")
 
@@ -406,8 +405,6 @@ def get_complete_set_info(set_number: str) -> Dict[str, Any]:
         - minifigs_count (int): Number of minifigures
         - minifigs_details (list): Detailed minifigure information
         - age_range (dict): Age recommendation
-        - gtin (str): Primary GTIN/EAN code for Allegro
-        - all_ean_codes (list): All available EAN/UPC codes
         - images (list): All available image URLs
         - main_image (str): Primary product image URL
         - rebrickable_url (str): Link to Rebrickable page
@@ -418,7 +415,6 @@ def get_complete_set_info(set_number: str) -> Dict[str, Any]:
     Example:
         >>> result = get_complete_set_info("75192")
         >>> print(f"{result['name']} - {result['num_parts']} pieces")
-        >>> print(f"GTIN: {result['gtin']}")
     """
     errors = []
     sources = {"rebrickable": False, "brickset": False}
@@ -434,7 +430,7 @@ def get_complete_set_info(set_number: str) -> Dict[str, Any]:
     minifigs_data = get_set_minifigs(set_number)
     minifigs_details = minifigs_data.get("minifigs", []) if minifigs_data.get("found") else []
 
-    # Fetch from Brickset (for GTIN codes)
+    # Fetch from Brickset (for additional data)
     brickset_data = get_brickset_set_info(set_number)
     if brickset_data.get("found"):
         sources["brickset"] = True
@@ -449,14 +445,14 @@ def get_complete_set_info(set_number: str) -> Dict[str, Any]:
             "errors": errors
         }
 
-    # Combine data, preferring Rebrickable for most fields, Brickset for EAN codes
+    # Combine data, preferring Rebrickable for most fields
     images = []
     if rebrickable_data.get("image_url"):
         images.append(rebrickable_data["image_url"])
     if brickset_data.get("image") and brickset_data["image"] not in images:
         images.append(brickset_data["image"])
 
-    # Get primary GTIN (first EAN code if available)
+    # Store EAN codes if available (optional metadata)
     all_ean_codes = brickset_data.get("ean_codes", [])
     gtin = all_ean_codes[0] if all_ean_codes else None
 
