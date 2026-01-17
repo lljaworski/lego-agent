@@ -7,15 +7,17 @@ from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from mcp import StdioServerParameters
 from utils import load_instruction
 
-# Import the description agent from its current location
+# Import sub-agents
 from description.agent import root_agent as description_agent
+from price_analyzer.agent import root_agent as price_analyzer_agent
 
 INSTRUCTION_PATH = Path(__file__).resolve().parent / "instruction.md"
 
 instruction = load_instruction(INSTRUCTION_PATH)
 
-# Wrap description agent as a tool
+# Wrap sub-agents as tools
 description_tool = AgentTool(agent=description_agent)
+price_analyzer_tool = AgentTool(agent=price_analyzer_agent)
 
 # Get the path to the Allegro MCP server
 MCP_SERVER_PATH = os.getenv(
@@ -54,6 +56,7 @@ root_agent = Agent(
     instruction=instruction,
     tools=[
         description_tool,
+        price_analyzer_tool,  # Price analysis using Google Search on promoklocki.pl
         allegro_mcp_tools,  # All Allegro MCP tools
     ],
 )

@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../allegro_mcp"
+		}
+	],
+	"settings": {}
+}
